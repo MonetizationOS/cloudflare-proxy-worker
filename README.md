@@ -31,6 +31,7 @@ This worker requires the following environment variables to be set in your Cloud
 - `INJECT_SCRIPT_URL`: URL of the MonetizationOS web components script to inject when component transforms run.
 - `MONETIZATION_OS_HOST`: MonetizationOS API host. Defaults to `https://api.monetizationos.com` in the worker config.
 - `MONETIZATION_OS_ENDPOINTS_PREFIX`: Path prefix for proxied custom endpoints. Defaults to `/mos-endpoints/` in the worker config.
+- `MONETIZATION_OS_NAMESPACES_PREFIX`: Path prefix for endpoints that apps install. Requests to `<prefix><appId>/endpoints/<path>` reach that app's endpoints. Defaults to `/mos-namespaces/` in the worker config.
 
 Bindings should be set in your `wrangler.jsonc`, or a `.dev.vars.local` file when [working locally](https://developers.cloudflare.com/workers/development-testing/).
 

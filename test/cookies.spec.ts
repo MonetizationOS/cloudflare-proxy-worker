@@ -20,7 +20,7 @@ describe('MonetizationOS Proxy', () => {
             originSetCookie: ['jwt-cookie=origin-jwt; Path=/'],
             requestCookie: '',
             expectedIdentity: { userJwt: 'origin-jwt', createAnonymousIdentifierFallback: true },
-            expectedSetCookie: 'jwt-cookie=origin-jwt; Path=/, anon-session=response-id; Path=/',
+            expectedSetCookie: 'jwt-cookie=origin-jwt; Path=/, anon-session=response-id; Path=/; Max-Age=31536000; Secure; SameSite=Lax',
         },
         {
             originSetCookie: [],
@@ -36,7 +36,7 @@ describe('MonetizationOS Proxy', () => {
             originSetCookie: [],
             requestCookie: 'jwt-cookie=request-jwt; Path=/',
             expectedIdentity: { userJwt: 'request-jwt', createAnonymousIdentifierFallback: true },
-            expectedSetCookie: 'anon-session=response-id; Path=/',
+            expectedSetCookie: 'anon-session=response-id; Path=/; Max-Age=31536000; Secure; SameSite=Lax',
         },
         {
             originSetCookie: ['anon-session=origin-id; Path=/'],
@@ -90,7 +90,7 @@ describe('MonetizationOS Proxy', () => {
         expect(response.status).toBe(200)
         expect(await response.text()).toStrictEqual('<body><head></head><h1>Test</h1></body>')
 
-        expect(response.headers.get('Set-Cookie')).toBe('anon-session=response-id; Path=/')
+        expect(response.headers.get('Set-Cookie')).toBe('anon-session=response-id; Path=/; Max-Age=31536000; Secure; SameSite=Lax')
         expect(mockSurfaceDecision).toHaveBeenCalledExactlyOnceWith(
             expect.objectContaining({ identity: { createAnonymousIdentifier: true } }),
         )

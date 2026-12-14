@@ -77,6 +77,20 @@ describe('proxy config', () => {
         expect(await res.json()).toEqual({ ok: true })
     })
 
+    it("forwards requests under MONETIZATION_OS_NAMESPACES_PREFIX to the app's namespace", async () => {
+        fetchMock
+            .get('https://api.monetizationos.com')
+            .intercept({ path: '/api/v1/envs/test_123/namespaces/my-app/endpoints/foo/bar', method: 'GET' })
+            .reply(200, { ok: true }, { headers: { 'Content-Type': 'application/json' } })
+
+        const res = await fetchWithFreshWorker(new Request('https://test.example/apps/my-app/endpoints/foo/bar'), {
+            MONETIZATION_OS_NAMESPACES_PREFIX: '/apps/',
+        })
+
+        expect(res.status).toBe(200)
+        expect(await res.json()).toEqual({ ok: true })
+    })
+
     it('forwards matching cookies to surface decisions when SURFACE_DECISIONS_COOKIES is set', async () => {
         mockOriginFetch({
             responseHeaders: { 'Set-Cookie': 'theme=from-origin; Path=/' },

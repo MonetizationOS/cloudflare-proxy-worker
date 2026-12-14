@@ -36,6 +36,9 @@
             "MONETIZATION_OS_ENDPOINTS_PREFIX": {
                 "description": "The MonetizationOS API endpoints prefix."
             },
+            "MONETIZATION_OS_NAMESPACES_PREFIX": {
+                "description": "The path prefix for endpoints that apps install, as <prefix><appId>/endpoints/."
+            },
             "SURFACE_DECISIONS_IGNORE_PATHS": {
                 "description": "Comma-separated regex patterns for paths that should skip surface decisions."
             },
@@ -56,6 +59,6 @@
         "wrangler": "^4.95.0"
     },
     "dependencies": {
-        "@monetizationos/proxy": "1.11.1"
+        "@monetizationos/proxy": "1.12.0"
     }
 }
